@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   StoryCode 全局样式 & 设计 Token
+   ============================================================ */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+      'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* 选中文本颜色 */
+  ::selection {
+    background: rgba(249, 115, 22, 0.35);
+    color: #FAFAFA;
+  }
+}
+
+@layer components {
+  /* 毛玻璃面板 */
+  .glass-panel {
+    background: var(--glass-bg, rgba(18, 18, 20, 0.75));
+    backdrop-filter: blur(var(--glass-blur, 24px)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(180%);
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.06));
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-panel-light {
+    background: var(--glass-bg, rgba(22, 22, 25, 0.65));
+    backdrop-filter: blur(calc(var(--glass-blur, 16px) * 0.67)) saturate(150%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur, 16px) * 0.67)) saturate(150%);
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.06));
+  }
+
+  /* 按钮基础样式 */
+  .btn-primary {
+    background: linear-gradient(135deg, #F97316, #EA580C);
+    color: #FAFAFA;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all 150ms ease-out;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #FB923C, #F97316);
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #A1A1AA;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 150ms ease-out;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FAFAFA;
+  }
+
+  /* 焦点环 */
+  .focus-ring {
+    @apply outline-none;
+  }
+
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.5);
+  }
+
+  /* 消息动画 */
+  .message-enter {
+    animation: slideUp 200ms ease-out;
+  }
+
+  /* 呼吸点动画 */
+  .thinking-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #F97316;
+    display: inline-block;
+    animation: pulseDot 1.4s infinite ease-in-out;
+  }
+
+  .thinking-dot:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .thinking-dot:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+}
+
+@layer utilities {
+  /* 文字截断 */
+  .text-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 可拖拽区域 */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* 禁用选择 */
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* 表单输入通用样式 */
+  .form-input {
+    @apply w-full h-9 px-3 rounded-lg text-sm;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #FAFAFA;
+    transition: border-color 150ms;
+  }
+
+  .form-input::placeholder {
+    color: #52525B;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: rgba(249, 115, 22, 0.5);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.15);
+  }
+
+  .form-input:focus-visible {
+    outline: none;
+  }
+}
